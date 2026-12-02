@@ -35,7 +35,7 @@ impl StatusRecorder for SharedStatus {
 #[cfg(feature = "dashmap-support")]
 impl StatusPrinter for Arc<dashmap::DashMap<&'static str, Vec<String>>> {
     fn get_list(&self, key: &str) -> Vec<String> {
-        self.get(key).map(|v| v.clone()).unwrap_or_default()
+        self.get(key).map_or_default(|v| v.clone())
     }
 }
 

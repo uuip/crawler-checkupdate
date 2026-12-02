@@ -17,33 +17,33 @@ pub use status::{
 
 pub const SEPARATOR: &str = "====================================";
 
-pub fn get_db_path() -> &'static str {
-    #[cfg(windows)]
-    {
-        "sqlite:///C:/Users/sharp/AppData/Local/Programs/checkupdate/ver_tab.db"
-    }
-    #[cfg(unix)]
-    {
-        "sqlite:///Users/sharp/ver_tab.db"
+pub const fn get_db_path() -> &'static str {
+    cfg_select! {
+        windows => {
+            "sqlite:///C:/Users/sharp/AppData/Local/Programs/checkupdate/ver_tab.db"
+        }
+        unix => {
+            "sqlite:///Users/sharp/ver_tab.db"
+        }
     }
 }
 
 pub fn query_apps() -> Select<models::VerEntity> {
-    #[cfg(windows)]
-    {
-        models::VerEntity::find().filter(
-            ver::Column::Platform
-                .eq("Windows")
-                .or(ver::Column::Platform.is_null()),
-        )
-    }
-    #[cfg(unix)]
-    {
-        models::VerEntity::find().filter(
-            ver::Column::Platform
-                .ne("Windows")
-                .or(ver::Column::Platform.is_null()),
-        )
+    cfg_select! {
+        windows => {
+            models::VerEntity::find().filter(
+                ver::Column::Platform
+                    .eq("Windows")
+                    .or(ver::Column::Platform.is_null()),
+            )
+        }
+        unix => {
+            models::VerEntity::find().filter(
+                ver::Column::Platform
+                    .ne("Windows")
+                    .or(ver::Column::Platform.is_null()),
+            )
+        }
     }
 }
 
