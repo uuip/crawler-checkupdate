@@ -25,9 +25,10 @@ pub fn pause() -> std::io::Result<()> {
     let _guard = RawModeGuard::new()?;
 
     loop {
-        match event::read()? {
-            Event::Key(key) if key.kind == KeyEventKind::Press => break Ok(()),
-            _ => {}
+        if let Event::Key(key) = event::read()?
+            && key.kind == KeyEventKind::Press
+        {
+            break Ok(());
         }
     }
 }
